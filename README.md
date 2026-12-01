@@ -4,9 +4,9 @@
 **Materi:** Flask, SQLite (`sqlite3`), CRUD, `JOIN`, Transaksi Database, OpenPyXL, Backup SQLite  
 **Nama Aplikasi:** SmartPOS Nusantara  
 **Anggota Kelompok:**
-- `[Nama Mahasiswa 1]` — `[NIM]`
-- `[Nama Mahasiswa 2]` — `[NIM]`
-- *(Sesuaikan dengan data anggota kelompok Anda)*
+- [Nama : Ahyar ]
+- [NIM  : 312310690]
+  
 
 ---
 
