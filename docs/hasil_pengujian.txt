@@ -1,0 +1,37 @@
+test_01_database_dibuat_dari_awal_dan_seed_idempoten (tests.test_smartpos.SmartPOSTestCase.test_01_database_dibuat_dari_awal_dan_seed_idempoten)
+Skenario 1 & 2: Database dibuat dari awal dan seed berulang tanpa duplikasi. ... ok
+test_02_produk_crud_dan_kode_duplikat_ditolak (tests.test_smartpos.SmartPOSTestCase.test_02_produk_crud_dan_kode_duplikat_ditolak)
+Skenario 3 & 4: Tambah, tampil, ubah, hapus produk serta tolak kode duplikat. ... ok
+test_03_pencarian_dan_filter_rentang_harga (tests.test_smartpos.SmartPOSTestCase.test_03_pencarian_dan_filter_rentang_harga)
+Skenario 5 & Pengembangan #1: Pencarian kata kunci, supplier, dan rentang harga. ... ok
+test_04_checkout_multiproduk_diskon_stok_dan_snapshot (tests.test_smartpos.SmartPOSTestCase.test_04_checkout_multiproduk_diskon_stok_dan_snapshot)
+Skenario 6, 7, 11 & Pengembangan #4: Multi produk, stok berkurang, diskon, snapshot. ... ok
+test_05_validasi_stok_kurang_bayar_kurang_diskon_dan_rollback (tests.test_smartpos.SmartPOSTestCase.test_05_validasi_stok_kurang_bayar_kurang_diskon_dan_rollback)
+Skenario 8, 9, 10: Stok kurang, pembayaran kurang, diskon invalid, rollback atomik. ... ok
+test_06_pembatalan_transaksi_dan_mutasi_stok (tests.test_smartpos.SmartPOSTestCase.test_06_pembatalan_transaksi_dan_mutasi_stok)
+Pengembangan #7 & #8: Pembatalan transaksi mengembalikan stok & catat mutasi stok. ... ok
+test_07_export_excel_tiga_worksheet (tests.test_smartpos.SmartPOSTestCase.test_07_export_excel_tiga_worksheet)
+Skenario 12 & Pengembangan #5: Export Excel dapat dibuka dan berisi Rekap Produk. ... ok
+test_08_backup_database_dibuat_dan_diunduh (tests.test_smartpos.SmartPOSTestCase.test_08_backup_database_dibuat_dan_diunduh)
+Skenario 13: Backup database dapat dibuat via Connection.backup() dan diunduh. ... ok
+test_09_semua_menu_utama_dan_pengaturan_berfungsi (tests.test_smartpos.SmartPOSTestCase.test_09_semua_menu_utama_dan_pengaturan_berfungsi)
+Skenario 14 & Pengembangan #9: Semua menu utama dapat diakses tanpa error. ... ok
+test_10_dashboard_terlaris_pendapatan_dan_hapus_produk_terpakai_ditolak (tests.test_smartpos.SmartPOSTestCase.test_10_dashboard_terlaris_pendapatan_dan_hapus_produk_terpakai_ditolak)
+Pengembangan #2, #3 & integritas FK: Top 5 terlaris, ringkasan tanggal, cegah hapus produk bertransaksi. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.725s
+
+OK
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpjujo6236\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpjujo6236\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpjujo6236\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmplpi7ixng\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpm4qibo46\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmp_n7sh0zs\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmp_x1rmvck\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpmq62vb_w\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpf66sufdd\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpvamjcuaq\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmpxy4phtir\test_smartpos.db
+Database siap: C:\Users\LENOVO\AppData\Local\Temp\tmp5lmf4kxz\test_smartpos.db

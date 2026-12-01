@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+  <h2 class="mb-1 fw-bold">{{ 'Edit' if product else 'Tambah' }} Produk</h2>
+  <p class="text-muted mb-0">Lengkapi informasi produk beserta supplier, harga Rupiah, dan jumlah stok.</p>
+</div>
+
+<div class="card col-lg-8">
+  <div class="card-body">
+    {% set kode_val = form_data.get('kode_produk') if form_data else (product.kode_produk if product else '') %}
+    {% set nama_val = form_data.get('nama_produk') if form_data else (product.nama_produk if product else '') %}
+    {% set supplier_val = form_data.get('supplier') if form_data else (product.supplier if product else '') %}
+    {% set cat_val = form_data.get('kategori_id')|string if form_data else (product.kategori_id|string if product else '') %}
+    {% set harga_val = form_data.get('harga') if form_data else (product.harga if product else '') %}
+    {% set stok_val = form_data.get('stok') if form_data else (product.stok if product else '') %}
+
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="kode_produk" class="form-label">Kode Produk</label>
+          <input id="kode_produk" name="kode_produk" class="form-control" required maxlength="30"
+                 placeholder="Contoh: PRD016"
+                 value="{{ kode_val }}" {% if product %}readonly{% endif %}>
+          <div class="form-text">Huruf/angka tanpa spasi. Bersifat unik dan tidak dapat diubah setelah dibuat.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="nama_produk" class="form-label">Nama Produk</label>
+          <input id="nama_produk" name="nama_produk" class="form-control" required maxlength="100"
+                 placeholder="Contoh: Teh Botol 350ml"
+                 value="{{ nama_val }}">
+        </div>
+        <div class="col-md-6">
+          <label for="supplier" class="form-label">Supplier / Merek</label>
+          <input id="supplier" name="supplier" class="form-control" maxlength="80"
+                 placeholder="Contoh: PT Sinar Sosro"
+                 value="{{ supplier_val }}">
+        </div>
+        <div class="col-md-6">
+          <label for="kategori_id" class="form-label">Kategori</label>
+          <select id="kategori_id" name="kategori_id" class="form-select" required>
+            <option value="">Pilih kategori</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {% if cat_val == c.id|string %}selected{% endif %}>{{ c.nama_kategori }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="harga" class="form-label">Harga Jual (Rupiah)</label>
+          <input id="harga" name="harga" type="number" min="0" step="1" class="form-control" required
+                 value="{{ harga_val }}">
+        </div>
+        <div class="col-md-6">
+          <label for="stok" class="form-label">Stok</label>
+          <input id="stok" name="stok" type="number" min="0" step="1" class="form-control" required
+                 value="{{ stok_val }}">
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Simpan Produk</button>
+        <a class="btn btn-light border" href="{{ url_for('produk') }}">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

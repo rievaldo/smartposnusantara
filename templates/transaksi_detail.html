@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+  <div>
+    <h2 class="mb-1 fw-bold">Detail Transaksi</h2>
+    <p class="text-muted mb-0">Rincian item belanja, struk pembayaran, dan opsi pembatalan transaksi.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('transaksi') }}" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Kembali</a>
+    <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+      <i class="bi bi-printer me-1"></i> Cetak Struk
+    </button>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card receipt">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+          <div>
+            <h5 class="fw-bold mb-1">{{ store.nama_toko }}</h5>
+            <div class="small text-muted">{{ store.alamat }}</div>
+            <div class="small text-muted">Telp: {{ store.telepon }}</div>
+          </div>
+          <div class="text-end">
+            <div class="fw-bold">{{ transaction.kode_transaksi }}</div>
+            <small class="text-muted d-block tabular-nums">{{ transaction.tanggal_transaksi }}</small>
+            {% if transaction.status == 'DIBATALKAN' %}
+              <span class="badge bg-danger mt-1">DIBATALKAN</span>
+            {% else %}
+              <span class="badge bg-success mt-1">SELESAI</span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if transaction.status == 'DIBATALKAN' %}
+        <div class="alert alert-danger py-2 small">
+          <strong>Transaksi Dibatalkan</strong> pada {{ transaction.dibatalkan_pada or '-' }}<br>
+          Alasan: {{ transaction.alasan_batal or '-' }}
+        </div>
+        {% endif %}
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th class="text-end">Harga</th>
+                <th class="text-center">Jumlah</th>
+                <th class="text-end">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in details %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ d.nama_produk }}</div>
+                  <small class="text-muted">{{ d.kode_produk }}</small>
+                </td>
+                <td class="text-end tabular-nums">{{ d.harga_satuan|rupiah }}</td>
+                <td class="text-center tabular-nums">{{ d.jumlah }}</td>
+                <td class="text-end tabular-nums fw-semibold">{{ d.subtotal|rupiah }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="border-top pt-3 mt-2">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Metode Pembayaran</span>
+            <span class="fw-semibold">{{ transaction.metode_pembayaran or 'Tunai' }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Subtotal Belanja</span>
+            <span class="tabular-nums">{{ (transaction.subtotal_kotor or transaction.total_harga)|rupiah }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1 text-danger">
+            <span>Diskon</span>
+            <span class="tabular-nums">-{{ (transaction.diskon or 0)|rupiah }}</span>
+          </div>
+          <div class="d-flex justify-content-between fs-5 fw-bold border-top pt-2 mt-2">
+            <span>Total Akhir</span>
+            <span class="tabular-nums">{{ transaction.total_harga|rupiah }}</span>
+          </div>
+          <div class="d-flex justify-content-between mt-1">
+            <span class="text-muted">Jumlah Bayar</span>
+            <span class="tabular-nums">{{ transaction.jumlah_bayar|rupiah }}</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted">Kembalian</span>
+            <span class="tabular-nums">{{ transaction.kembalian|rupiah }}</span>
+          </div>
+        </div>
+
+        <div class="text-center text-muted small border-top pt-3 mt-4">
+          {{ store.pesan_struk }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if transaction.status == 'SELESAI' %}
+  <div class="col-lg-4 no-print">
+    <div class="card border-danger-subtle">
+      <div class="card-header text-danger bg-danger-subtle">
+        <i class="bi bi-x-octagon me-1"></i> Batalkan Transaksi
+      </div>
+      <div class="card-body">
+        <p class="small text-muted">
+          Pembatalan bersifat permanen. Stok seluruh item pada transaksi ini akan dikembalikan ke inventori dan dicatat sebagai stok masuk retur.
+        </p>
+        <form method="post" action="{{ url_for('transaksi_batal', transaction_id=transaction.id) }}"
+              onsubmit="return confirm('Yakin ingin membatalkan transaksi {{ transaction.kode_transaksi }} dan mengembalikan stok?')">
+          <div class="mb-3">
+            <label for="alasan_batal" class="form-label">Alasan Pembatalan</label>
+            <textarea id="alasan_batal" name="alasan_batal" class="form-control" rows="2" required placeholder="Contoh: Salah input item oleh kasir"></textarea>
+          </div>
+          <button type="submit" class="btn btn-outline-danger w-100">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Batalkan &amp; Kembalikan Stok
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+database/*.db
+backups/*
+!backups/smartpos_backup_20261201_171815_116442.db
+exports/*
+!exports/laporan_penjualan_20261201_171815.xlsx
+.env
+.DS_Store

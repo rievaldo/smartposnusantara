@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="print-only-header">
+  <h4 class="mb-0 fw-bold">{{ store.nama_toko }} - Laporan Riwayat Transaksi</h4>
+  <small>{{ store.alamat }} | Telp: {{ store.telepon }}</small>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+  <div>
+    <h2 class="mb-1 fw-bold">Riwayat Transaksi</h2>
+    <p class="text-muted mb-0">Filter transaksi, cetak laporan, atau ekspor workbook Excel (3 sheet).</p>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
+      <i class="bi bi-printer me-1"></i> Cetak Laporan
+    </button>
+    <a class="btn btn-primary" href="{{ url_for('export_excel', kode=code, mulai=start, sampai=end, metode=method, status=status) }}">
+      <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+    </a>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card">
+      <div class="stat-label">Transaksi Selesai</div>
+      <div class="stat-value">{{ summary.jumlah_selesai }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card accent-amber">
+      <div class="stat-label">Transaksi Dibatalkan</div>
+      <div class="stat-value">{{ summary.jumlah_batal }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card accent-indigo">
+      <div class="stat-label">Total Diskon</div>
+      <div class="stat-value">{{ summary.total_diskon|rupiah }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card stat-card accent-teal">
+      <div class="stat-label">Omzet Bersih</div>
+      <div class="stat-value">{{ summary.total_omzet|rupiah }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3 no-print">
+  <div class="card-body">
+    <form class="row g-2 align-items-end" method="get" action="{{ url_for('transaksi') }}">
+      <div class="col-md-3">
+        <label class="form-label small text-muted mb-1">Kode Transaksi</label>
+        <input name="kode" value="{{ code }}" class="form-control" placeholder="Cari TRX-...">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted mb-1">Dari Tanggal</label>
+        <input type="date" name="mulai" value="{{ start }}" class="form-control">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted mb-1">Sampai Tanggal</label>
+        <input type="date" name="sampai" value="{{ end }}" class="form-control">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted mb-1">Metode</label>
+        <select name="metode" class="form-select">
+          <option value="">Semua metode</option>
+          <option value="Tunai" {% if method == 'Tunai' %}selected{% endif %}>Tunai</option>
+          <option value="QRIS" {% if method == 'QRIS' %}selected{% endif %}>QRIS</option>
+          <option value="Debit" {% if method == 'Debit' %}selected{% endif %}>Debit</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted mb-1">Status</label>
+        <select name="status" class="form-select">
+          <option value="">Semua status</option>
+          <option value="SELESAI" {% if status == 'SELESAI' %}selected{% endif %}>Selesai</option>
+          <option value="DIBATALKAN" {% if status == 'DIBATALKAN' %}selected{% endif %}>Dibatalkan</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Tanggal</th>
+          <th>Metode</th>
+          <th>Status</th>
+          <th class="text-end">Diskon</th>
+          <th class="text-end">Total</th>
+          <th class="text-end">Bayar</th>
+          <th class="text-end">Kembalian</th>
+          <th class="text-end no-print">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+        <tr>
+          <td class="fw-semibold">{{ t.kode_transaksi }}</td>
+          <td class="tabular-nums text-muted">{{ t.tanggal_transaksi }}</td>
+          <td><span class="badge bg-light text-dark border">{{ t.metode_pembayaran }}</span></td>
+          <td>
+            {% if t.status == 'DIBATALKAN' %}
+              <span class="badge bg-danger-subtle text-danger border border-danger-subtle">DIBATALKAN</span>
+            {% else %}
+              <span class="badge bg-success-subtle text-success border border-success-subtle">SELESAI</span>
+            {% endif %}
+          </td>
+          <td class="text-end tabular-nums text-danger">{{ t.diskon|rupiah }}</td>
+          <td class="text-end tabular-nums fw-semibold">{{ t.total_harga|rupiah }}</td>
+          <td class="text-end tabular-nums">{{ t.jumlah_bayar|rupiah }}</td>
+          <td class="text-end tabular-nums">{{ t.kembalian|rupiah }}</td>
+          <td class="text-end no-print">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('transaksi_detail', transaction_id=t.id) }}">Detail</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9">
+            <div class="empty-state">
+              <i class="bi bi-receipt"></i>
+              Belum ada transaksi yang sesuai filter.
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
