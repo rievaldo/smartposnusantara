@@ -185,9 +185,9 @@ Contoh artefak keluaran juga tersedia di folder:
 
 | Anggota | Peran & Tanggung Jawab |
 | --- | --- |
-| `[Anggota 1]` | Desain skema SQLite, migrasi `init_db.py`, logika transaksi atomik & pembatalan |
-| `[Anggota 2]` | Pengembangan route Flask, filter produk, diskon backend, laporan mutasi stok |
-| `[Anggota 3]` | Perancangan UI/UX Bootstrap 5, halaman cetak struk/laporan, pengujian & dokumentasi |
+| | Desain skema SQLite, migrasi `init_db.py`, logika transaksi atomik & pembatalan |
+| | Pengembangan route Flask, filter produk, diskon backend, laporan mutasi stok |
+| | Perancangan UI/UX Bootstrap 5, halaman cetak struk/laporan, pengujian & dokumentasi |
 
 ---
 
